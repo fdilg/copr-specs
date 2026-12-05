@@ -1,5 +1,5 @@
 Name:           hetznercloud-cli
-Version:        1.72.0
+Version:        1.72.1
 Release:        1%{?dist}
 Summary:        CLI for Hetzner Cloud
 
@@ -34,6 +34,8 @@ install -Dpm 0755 hcloud %{buildroot}%{_bindir}/hcloud
 %{_bindir}/hcloud
 
 %changelog
+* Sat Dec 05 2026 Frauke Dilg <frauke@dilg.dev> - 1.72.1-1
+- Update to latest version
 * Thu Dec 03 2026 Frauke Dilg <frauke@dilg.dev> - 1.72.0-1
 - Update to latest version
 * Thu Nov 26 2026 Frauke Dilg <frauke@dilg.dev> - 1.71.0-1
