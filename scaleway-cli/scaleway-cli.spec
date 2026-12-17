@@ -1,5 +1,5 @@
 Name:           scaleway-cli
-Version:        2.68.0
+Version:        2.69.0
 Release:        1%{?dist}
 Summary:        CLI for Scaleway Cloud
 
@@ -34,6 +34,8 @@ install -Dpm 0755 scw %{buildroot}%{_bindir}/scw
 %{_bindir}/scw
 
 %changelog
+* Thu Dec 17 2026 Frauke Dilg <frauke@dilg.dev> - 2.69.0-1
+- Update to latest version
 * Mon Nov 30 2026 Frauke Dilg <frauke@dilg.dev> - 2.68.0-1
 - Update to latest version
 * Mon Nov 23 2026 Frauke Dilg <frauke@dilg.dev> - 2.67.0-1
