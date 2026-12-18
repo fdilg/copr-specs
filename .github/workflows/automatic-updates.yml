@@ -46,28 +46,55 @@ jobs:
           echo "current=$CURRENT_VERSION" >> "$GITHUB_OUTPUT"
           echo "latest=$LATEST_TAG" >> "$GITHUB_OUTPUT"
 
-      - uses: beacon-biosignals/matrix-output@v1
-        id: matrix-output
+      - name: Write matrix result
+        run: |
+          mkdir -p matrix-output
+          jq -n \
+            --arg name "${{ matrix.name }}" \
+            --arg spec "${{ matrix.spec }}" \
+            --arg current "${{ steps.update.outputs.current }}" \
+            --arg latest "${{ steps.update.outputs.latest }}" \
+            '{name: $name, spec: $spec, current: $current, latest: $latest}' \
+            > "matrix-output/${{ matrix.name }}.json"
+
+      - name: Upload matrix result
+        uses: actions/upload-artifact@v7
         with:
-          yaml: |
-            name: ${{ matrix.name }}
-            spec: ${{ matrix.spec }}
-            current: ${{ steps.update.outputs.current }}
-            latest: ${{ steps.update.outputs.latest }}
+          name: matrix-output-${{ matrix.name }}
+          path: matrix-output/${{ matrix.name }}.json
 
   commit-and-summary:
     needs: check-updates
     permissions:
       contents: write
+      actions: read
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v6
+
+      - name: Download matrix results
+        uses: actions/download-artifact@v7
+        with:
+          pattern: matrix-output-*
+          path: matrix-output
+          merge-multiple: true
+
+      - name: Combine matrix results
+        id: matrix-results
+        run: |
+          JSON="$(jq -s '.' matrix-output/*.json)"
+
+          {
+            echo "json<<EOF"
+            echo "$JSON"
+            echo "EOF"
+          } >> "$GITHUB_OUTPUT"        
 
       - name: Apply updates and commit
         env:
           AUTHOR: Frauke Dilg <frauke@dilg.dev>
         run: |
-          JSON='${{ needs.check-updates.outputs.json }}'
+          JSON='${{ steps.matrix-results.outputs.json }}'
           UPDATED_TAGS=()
           
           while read -r item; do
@@ -111,7 +138,7 @@ jobs:
           
           # Get all outputs as JSON and parse with jq
           # looks like [{ name: tool_name, current: v1.0.0, latest: v1.0.1 }]
-          JSON='${{ needs.check-updates.outputs.json }}'
+          JSON='${{ steps.matrix-results.outputs.json }}'
           
           echo "$JSON" | jq -c '.[]' | while read -r item; do
             tool=$(echo "$item" | jq -r '.name')
