@@ -1,0 +1,6 @@
+{
+  "name": "hetznercloud-cli",
+  "spec": "hetznercloud-cli/hetznercloud-cli.spec",
+  "current": "1.72.1",
+  "latest": "1.72.1"
+}

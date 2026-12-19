@@ -1,0 +1,6 @@
+{
+  "name": "scaleway-cli",
+  "spec": "scaleway-cli/scaleway-cli.spec",
+  "current": "2.69.0",
+  "latest": "2.69.0"
+}

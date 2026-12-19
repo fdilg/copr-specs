@@ -1,0 +1,6 @@
+{
+  "name": "kubesoloctl",
+  "spec": "kubesoloctl/kubesoloctl.spec",
+  "current": "1.3.2",
+  "latest": "1.3.2"
+}

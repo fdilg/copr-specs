@@ -1,0 +1,6 @@
+{
+  "name": "sops",
+  "spec": "sops/sops.spec",
+  "current": "3.13.3",
+  "latest": "3.13.3"
+}
